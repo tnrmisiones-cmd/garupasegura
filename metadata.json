@@ -1,0 +1,6 @@
+{
+  "name": "Garupá Segura",
+  "description": "Una ciudad más segura, barrio por barrio. Mapa comunitario, Puntos Seguros, Ruta Segura y alertas vecinales para Garupá, Misiones.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

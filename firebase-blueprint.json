@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Asignación de rol privado para usuarios autenticados con Google.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["moderador", "seguridad", "foro", "municipio", "comercio", "admin"] },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["uid", "email", "displayName", "role", "updatedAt", "updatedBy"]
+    },
+    "Barrio": {
+      "title": "Barrio",
+      "description": "Polígono barrial de Garupá administrado o cargado como ejemplo ficticio.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "coordinates": { "type": "array" },
+        "isFictitious": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "coordinates", "isFictitious", "createdAt", "updatedAt"]
+    },
+    "SafePoint": {
+      "title": "SafePoint",
+      "description": "Comercio o institución aprobada como Punto Seguro público.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "hours": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "isOpen24h": { "type": "boolean" },
+        "qrCodeId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "barrioId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "active": { "type": "boolean" },
+        "isFictitious": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "address", "lat", "lng", "hours", "isOpen24h", "qrCodeId", "barrioId", "active", "isFictitious", "createdAt", "updatedAt"]
+    },
+    "CommerceRequest": {
+      "title": "CommerceRequest",
+      "description": "Solicitud de adhesión de un comercio como Punto Seguro.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "hours": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "isOpen24h": { "type": "boolean" },
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "status": { "type": "string", "enum": ["pendiente", "aprobado", "rechazado"] },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "category", "address", "lat", "lng", "hours", "isOpen24h", "applicantUid", "applicantEmail", "status", "reviewNote", "createdAt", "updatedAt"]
+    },
+    "ExactReport": {
+      "title": "ExactReport",
+      "description": "Reporte ciudadano con ubicación exacta restringido exclusivamente a roles autorizados. Sin datos personales del denunciante.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 9, "maxLength": 12, "pattern": "^GS-[A-Z0-9]{4}-[A-Z0-9]{2}$" },
+        "category": { "type": "string", "enum": ["robo", "acoso", "alumbrado", "zona_insegura", "otro"] },
+        "exactLat": { "type": "number" },
+        "exactLng": { "type": "number" },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "barrioId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "barrioName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "enum": ["manana", "tarde", "noche"] },
+        "hour": { "type": "integer" },
+        "detail": { "type": "string", "maxLength": 600 },
+        "photoDataUrl": { "type": "string", "maxLength": 350000 },
+        "photoHasWarning": { "type": "boolean" },
+        "photoApproved": { "type": "boolean" },
+        "photoBlurred": { "type": "boolean" },
+        "aiPriority": { "type": "string", "enum": ["baja", "media", "alta"] },
+        "aiSuggestedCategory": { "type": "string", "enum": ["robo", "acoso", "alumbrado", "zona_insegura", "otro"] },
+        "aiPiiWarning": { "type": "string", "maxLength": 250 },
+        "aiDuplicateOf": { "type": "string", "maxLength": 128 },
+        "moderationStatus": { "type": "string", "enum": ["pendiente", "aprobado", "oculto", "duplicado"] },
+        "caseStatus": { "type": "string", "enum": ["recibido", "en_revision", "derivado", "respondido", "resuelto"] },
+        "assignedTo": { "type": "string", "maxLength": 80 },
+        "internalNotes": { "type": "string", "maxLength": 800 },
+        "publicResponse": { "type": "string", "maxLength": 500 },
+        "supportCount": { "type": "integer" },
+        "statusHistory": { "type": "array" },
+        "isFictitious": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "category", "exactLat", "exactLng", "approxLat", "approxLng", "barrioId", "barrioName", "dateStr", "timeSlot", "hour", "detail", "photoDataUrl", "photoHasWarning", "photoApproved", "photoBlurred", "aiPriority", "aiSuggestedCategory", "aiPiiWarning", "aiDuplicateOf", "moderationStatus", "caseStatus", "assignedTo", "internalNotes", "publicResponse", "supportCount", "statusHistory", "isFictitious", "createdAt", "updatedAt"]
+    },
+    "PublicReport": {
+      "title": "PublicReport",
+      "description": "Reporte moderado y aproximado visible al público (excluye acoso y violencia).",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 9, "maxLength": 12, "pattern": "^GS-[A-Z0-9]{4}-[A-Z0-9]{2}$" },
+        "category": { "type": "string", "enum": ["robo", "alumbrado", "zona_insegura", "otro"] },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "barrioId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "barrioName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "enum": ["manana", "tarde", "noche"] },
+        "hour": { "type": "integer" },
+        "summary": { "type": "string", "maxLength": 240 },
+        "photoApprovedUrl": { "type": "string", "maxLength": 350000 },
+        "verifiedByModerator": { "type": "boolean" },
+        "caseStatus": { "type": "string", "enum": ["recibido", "en_revision", "derivado", "respondido", "resuelto"] },
+        "publicResponse": { "type": "string", "maxLength": 500 },
+        "supportCount": { "type": "integer" },
+        "statusHistory": { "type": "array" },
+        "isFictitious": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "category", "approxLat", "approxLng", "barrioId", "barrioName", "dateStr", "timeSlot", "hour", "summary", "photoApprovedUrl", "verifiedByModerator", "caseStatus", "publicResponse", "supportCount", "statusHistory", "isFictitious", "createdAt", "updatedAt"]
+    },
+    "ReportStatusLookup": {
+      "title": "ReportStatusLookup",
+      "description": "Estado público consultable solo por código de seguimiento exacto.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 9, "maxLength": 12, "pattern": "^GS-[A-Z0-9]{4}-[A-Z0-9]{2}$" },
+        "category": { "type": "string", "enum": ["robo", "acoso", "alumbrado", "zona_insegura", "otro"] },
+        "barrioName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "moderationStatus": { "type": "string", "enum": ["pendiente", "aprobado", "oculto", "duplicado"] },
+        "caseStatus": { "type": "string", "enum": ["recibido", "en_revision", "derivado", "respondido", "resuelto"] },
+        "publicResponse": { "type": "string", "maxLength": 500 },
+        "statusHistory": { "type": "array" },
+        "isFictitious": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "category", "barrioName", "moderationStatus", "caseStatus", "publicResponse", "statusHistory", "isFictitious", "createdAt", "updatedAt"]
+    },
+    "HeatmapAggregate": {
+      "title": "HeatmapAggregate",
+      "description": "Celda espacial aproximada y agregada para el mapa de calor.",
+      "type": "object",
+      "properties": {
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "barrioId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "barrioName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["robo", "acoso", "alumbrado", "zona_insegura", "otro"] },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "enum": ["manana", "tarde", "noche"] },
+        "hour": { "type": "integer" },
+        "verifiedCount": { "type": "integer" },
+        "unverifiedCount": { "type": "integer" },
+        "isFictitious": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["approxLat", "approxLng", "barrioId", "barrioName", "category", "dateStr", "timeSlot", "hour", "verifiedCount", "unverifiedCount", "isFictitious", "updatedAt"]
+    },
+    "GenderRollup": {
+      "title": "GenderRollup",
+      "description": "Conteo agregado desvinculado de reportes individuales para estadísticas con regla k>=5.",
+      "type": "object",
+      "properties": {
+        "barrioId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["robo", "acoso", "alumbrado", "zona_insegura", "otro"] },
+        "timeSlot": { "type": "string", "enum": ["manana", "tarde", "noche"] },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mujer": { "type": "integer" },
+        "hombre": { "type": "integer" },
+        "no_binario": { "type": "integer" },
+        "prefiero_no_decir": { "type": "integer" },
+        "isFictitious": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["barrioId", "category", "timeSlot", "dateStr", "mujer", "hombre", "no_binario", "prefiero_no_decir", "isFictitious", "updatedAt"]
+    },
+    "PanicAlert": {
+      "title": "PanicAlert",
+      "description": "Alerta anónima de emergencia enviada desde el Botón de Seguridad.",
+      "type": "object",
+      "properties": {
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "exactLat": { "type": "number" },
+        "exactLng": { "type": "number" },
+        "barrioId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "barrioName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["activa", "atendida", "cancelada"] },
+        "cancelTokenHash": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isFictitious": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["approxLat", "approxLng", "exactLat", "exactLng", "barrioId", "barrioName", "status", "cancelTokenHash", "isFictitious", "createdAt", "updatedAt"]
+    },
+    "AccompanySession": {
+      "title": "AccompanySession",
+      "description": "Sesión temporal de ubicación compartida Acompañame.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "active": { "type": "boolean" },
+        "label": { "type": "string", "maxLength": 80 },
+        "expiresAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorUid", "lat", "lng", "active", "label", "expiresAtMs", "createdAt", "updatedAt"]
+    },
+    "ReportSupport": {
+      "title": "ReportSupport",
+      "description": "Registro de apoyo único por vecino a un reporte público.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "uid", "createdAt"]
+    },
+    "RateLimit": {
+      "title": "RateLimit",
+      "description": "Control antispam por identificador anónimo.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "countInWindow": { "type": "integer" },
+        "windowStartMs": { "type": "integer" },
+        "lastReportAtMs": { "type": "integer" }
+      },
+      "required": ["uid", "countInWindow", "windowStartMs", "lastReportAtMs"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro inmutable de auditoría de accesos y acciones administrativas.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorRole", "action", "targetCollection", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/roles/{uid}": {
+      "schema": { "$ref": "#/entities/RoleAssignment" },
+      "description": "Roles privados asignados por el administrador."
+    },
+    "/barrios/{barrioId}": {
+      "schema": { "$ref": "#/entities/Barrio" },
+      "description": "Polígonos de barrios de Garupá."
+    },
+    "/safe_points/{pointId}": {
+      "schema": { "$ref": "#/entities/SafePoint" },
+      "description": "Puntos Seguros aprobados visibles al público."
+    },
+    "/commerce_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CommerceRequest" },
+      "description": "Solicitudes de comercios para adherirse como Punto Seguro."
+    },
+    "/reports_exact/{reportId}": {
+      "schema": { "$ref": "#/entities/ExactReport" },
+      "description": "Reportes exactos visibles solo para moderador, seguridad, municipio y admin."
+    },
+    "/reports_public/{reportId}": {
+      "schema": { "$ref": "#/entities/PublicReport" },
+      "description": "Reportes aprobados y aproximados (sin acoso ni datos personales)."
+    },
+    "/report_status/{trackingCode}": {
+      "schema": { "$ref": "#/entities/ReportStatusLookup" },
+      "description": "Consulta puntual de estado por código de seguimiento."
+    },
+    "/heatmap_aggregates/{bucketId}": {
+      "schema": { "$ref": "#/entities/HeatmapAggregate" },
+      "description": "Celdas aproximadas agregadas para mapa de calor y gráficos."
+    },
+    "/gender_rollups/{rollupId}": {
+      "schema": { "$ref": "#/entities/GenderRollup" },
+      "description": "Conteos agregados de género desvinculados de reportes individuales."
+    },
+    "/panic_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/PanicAlert" },
+      "description": "Alertas anónimas del Botón de Seguridad para el panel de seguridad."
+    },
+    "/accompany_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AccompanySession" },
+      "description": "Sesiones temporales de Acompañame."
+    },
+    "/report_supports/{supportId}": {
+      "schema": { "$ref": "#/entities/ReportSupport" },
+      "description": "Apoyos vecinales únicos a reportes públicos."
+    },
+    "/rate_limits/{uid}": {
+      "schema": { "$ref": "#/entities/RateLimit" },
+      "description": "Control antispam anónimo."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Auditoría de accesos y acciones de roles privados."
+    }
+  }
+}
